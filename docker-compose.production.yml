@@ -10,7 +10,7 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
   backend:
-    image: ${DOCKER_USERNAME}/kittygram_backend:latest
+    image: range1inaa/kittygram_backend:latest
     env_file: .env
     depends_on:
       - db
@@ -18,13 +18,13 @@ services:
       - static:/app/collected_static
       - media:/app/media
   frontend:
-    image: ${DOCKER_USERNAME}/kittygram_frontend:latest
+    image: range1inaa/kittygram_frontend:latest
     env_file: .env
     command: cp -r /app/build/. /static/
     volumes:
       - static:/static
   gateway:
-    image: ${DOCKER_USERNAME}/kittygram_gateway:latest
+    image: range1inaa/kittygram_gateway:latest
     env_file: .env
     depends_on:
       - backend
